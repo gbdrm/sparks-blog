@@ -1,0 +1,18 @@
+project_id = "sparks-blog"
+
+# Telegram signs its webhooks with a secret header, not a Supabase JWT, so the
+# platform's JWT gate has to be off here. Authentication happens inside the
+# function by comparing that header to TELEGRAM_WEBHOOK_SECRET.
+[functions.telegram-webhook]
+verify_jwt = false
+
+# These three check for the service-role key themselves (see _shared/auth.ts),
+# which is stricter than verify_jwt — that would also accept the public anon key.
+[functions.syndicate]
+verify_jwt = false
+
+[functions.daily-reminder]
+verify_jwt = false
+
+[functions.refresh-tokens]
+verify_jwt = false
